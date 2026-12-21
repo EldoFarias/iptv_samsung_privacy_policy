@@ -33,7 +33,7 @@
 </nav>
 
 <h1>Privacy Policy — ODLE IPTV</h1>
-<p class="meta">Last updated: December 6, 2026 &nbsp;|&nbsp; Developer: ODLE Streaming &nbsp;|&nbsp; Contact: <a href="mailto:contato.odle@odle-x.com.br">contato.odle@odle-x.com.br</a></p>
+<p class="meta">Last updated: December 20, 2026 &nbsp;|&nbsp; Developer: ODLE Streaming &nbsp;|&nbsp; Contact: <a href="mailto:contato.odle@odle-x.com.br">contato.odle@odle-x.com.br</a></p>
 
 <p>This Privacy Policy applies to all versions of the <strong>ODLE IPTV</strong> application, available on the following platforms:</p>
 <div class="platforms">
@@ -53,72 +53,91 @@
 <h2>2. Information We Collect</h2>
 
 <h3>2.1 Device Identifier</h3>
-<p>To generate a unique license key and verify your subscription, the App reads a hardware identifier from your device. The method varies by platform:</p>
+<p>To bind your license to your device, the App creates a <strong>logical MAC address</strong> and a <strong>device key</strong> (format <code>ODLE-XXXX-XXXX-XXXX</code>). They come from a one-way hash of an identifier provided by the platform, so the original identifier is not sent to us. They are not your network card's real MAC address and do not change when you reinstall the App.</p>
 <table>
-  <tr><th>Platform</th><th>Identifier Used</th></tr>
+  <tr><th>Platform</th><th>Identifier used as the basis</th></tr>
   <tr><td>Samsung Smart TV (Tizen)</td><td>Device Unique ID (DUID) provided by the Tizen firmware</td></tr>
-  <tr><td>Roku</td><td>Device Unique Service ID provided by the Roku OS</td></tr>
-  <tr><td>Android / Android TV</td><td>Android ID or hardware fingerprint</td></tr>
-  <tr><td>LG Smart TV (webOS)</td><td>Device serial or MAC address provided by webOS</td></tr>
+  <tr><td>Roku</td><td>Channel client ID provided by the Roku OS (specific to our apps) and the device model</td></tr>
+  <tr><td>Android / Android TV</td><td>Device build information and, on newer installations, the Android ID</td></tr>
+  <tr><td>LG Smart TV (webOS)</td><td>Device identifier provided by webOS</td></tr>
   <tr><td>Windows</td><td>Hardware fingerprint (CPU, screen, browser agent)</td></tr>
 </table>
-<p>These identifiers do not change across reinstalls and are used solely to bind your license to your device. A logical MAC address derived from the same identifier is also used as a secondary license reference.</p>
 
-<h3>2.2 Subscription and Activation Data</h3>
-<p>When you activate a license or subscription, the following data is sent to our servers:</p>
+<h3>2.2 License, Activation and Payment Data</h3>
+<p>The following data is sent to our servers to check, activate or purchase a license:</p>
 <ul>
-  <li>Device identifier (as described above)</li>
-  <li>Logical MAC address</li>
-  <li>App version</li>
-  <li>Activation code (if provided by a reseller)</li>
-  <li>Email address (only if you choose to pay via PIX and voluntarily provide it for a receipt)</li>
+  <li>Logical MAC address and device key</li>
+  <li>App version and device language</li>
+  <li>Activation code (only if you enter one provided by a reseller)</li>
+  <li>Email address, when you pay via PIX on our website (required by Mercado Pago to issue the payment)</li>
 </ul>
-<p>We do <strong>not</strong> collect your name or payment card information directly. Payments are processed by third-party services (e.g., Mercado Pago) and are subject to their own privacy policies.</p>
+<p>We do <strong>not</strong> collect your location, contacts or payment card information. Payments are processed by Mercado Pago (PIX) or by the platform's store, which are subject to their own privacy policies.</p>
 
-<h3>2.3 Playlist and Content Data</h3>
+<h3>2.3 Contact Details You Choose to Give</h3>
+<ul>
+  <li><strong>News and offers (optional):</strong> email address and/or WhatsApp number, only if you fill in the form and tick the authorization. They are linked to your device's logical MAC address.</li>
+  <li><strong>Diagnostics (optional):</strong> the first diagnostic on each device is free. From the second one on, the App asks for an email address, with your authorization to receive ODLE messages. On Roku, the App first offers to share the email address of your Roku account through Roku's own screen; you can decline and type another address.</li>
+</ul>
+<p>You can stop these messages at any time using the unsubscribe link in our emails or by contacting us.</p>
+
+<h3>2.4 Playlist and Content Data</h3>
 <div class="storage-note">
-  Playlist URLs and credentials are stored <strong>locally on your device only</strong> and are never transmitted to our servers.
+  Playlists you type into the App stay <strong>on your device</strong>: the server address, username and password are not sent to our servers.
 </div>
 <ul>
-  <li>M3U playlist URLs and Xtream Codes credentials (host, username, password) entered by the user are stored locally on the device using the platform's native storage (e.g., local file cache, app registry, or localStorage).</li>
-  <li>We do not transmit your playlist URLs, credentials, channel lists, or viewing history to our servers.</li>
-  <li>Content metadata (channel names, movie posters, EPG data) is fetched from URLs you provide and cached locally on your device.</li>
+  <li><strong>Playlists added on our website:</strong> if you add a playlist at odle.odle-x.com.br (for example, by scanning the App's QR code), its name, address, username and password are stored on our servers, linked to your device, so that the App can download it. The same applies to a playlist linked to your device by your reseller. If you delete a website playlist on the device or on the website, it is removed from our servers.</li>
+  <li><strong>Sync between devices (favorites and watch progress), where available:</strong> it works only if you set a profile name. In that case, we store the profile name, the names and identifiers of favorite channels, movies and series, and of movies and episodes you watched, where you stopped, and the devices in the group. Devices are grouped by a one-way hash of the playlist account; the username and password are not sent.</li>
+  <li>Channel lists, posters, synopses and program guide (EPG) are loaded directly from the IPTV server of your playlist and cached locally on your device.</li>
 </ul>
 
-<h3>2.4 Usage Data</h3>
-<p>We do <strong>not</strong> collect analytics, crash reports, or usage telemetry. The App does not include any third-party analytics SDK on any platform.</p>
+<h3>2.5 App Activity and Diagnostics</h3>
+<ul>
+  <li><strong>App opens:</strong> once a day per device we record the day and hour, the logical MAC address, the app and its version, the license status and the approximate country (estimated from the device language, not from location).</li>
+  <li><strong>In-app notices:</strong> when the App shows one of our own notices or offers, we record whether it was shown, opened or closed.</li>
+  <li><strong>Diagnostic report:</strong> only when you run the Diagnostics tool. It contains the result and duration of each test, the number of items found, the measured internet speed, error codes, the type of network (such as Wi-Fi or cable), the app version and the language. It never contains the playlist's address, username or password.</li>
+  <li><strong>Internet speed test:</strong> during Diagnostics the App downloads a test file from Cloudflare's speed test service to measure your connection speed. Like any download, this request reaches Cloudflare's servers with your IP address; no other data is sent.</li>
+</ul>
+<p>The App does not include any third-party analytics or advertising SDK and does not show third-party ads.</p>
 
 <h2>3. How We Use the Information</h2>
 <table>
   <tr><th>Data</th><th>Purpose</th></tr>
-  <tr><td>Device identifier</td><td>License verification and binding to device</td></tr>
-  <tr><td>Logical MAC address</td><td>Secondary license identifier</td></tr>
-  <tr><td>Activation code</td><td>Reseller license validation</td></tr>
-  <tr><td>Email address (optional)</td><td>Sending PIX payment receipt only</td></tr>
+  <tr><td>Logical MAC address and device key</td><td>License verification, binding to the device and fraud prevention</td></tr>
+  <tr><td>App version and language</td><td>License checks, support and usage statistics</td></tr>
+  <tr><td>Activation code</td><td>Reseller license activation</td></tr>
+  <tr><td>Email address</td><td>PIX payment and messages about it; license notices; news and offers, when you authorize them</td></tr>
+  <tr><td>WhatsApp number</td><td>News and offers, when you authorize them</td></tr>
+  <tr><td>Playlists added on the website</td><td>Delivering the playlist to your device</td></tr>
+  <tr><td>Profile name, favorites and watch progress</td><td>Syncing between your devices</td></tr>
+  <tr><td>App opens and in-app notices</td><td>Usage statistics and choosing which notice to show</td></tr>
+  <tr><td>Diagnostic reports</td><td>Support and improving the App</td></tr>
 </table>
-<p>All collected data is used exclusively for license management. We do not sell, rent, or share your data with third parties except as required by law.</p>
+<p>We do not sell or rent your data. It is handled only by the service providers listed in section 5, which work for us, or disclosed when required by law.</p>
 
 <h2>4. Data Storage and Security</h2>
 <ul>
-  <li>Device identifiers are stored on our servers only for the duration of your active license.</li>
-  <li>Playlist URLs and credentials are stored <strong>locally on your device</strong> and never transmitted to us.</li>
-  <li>All communication between the App and our license servers uses HTTPS (TLS 1.2+).</li>
-  <li>Upon license expiration or deletion request, your device record is removed from our servers.</li>
+  <li>Data sent to us is stored on Google Cloud (Firebase) and communication with our servers uses HTTPS.</li>
+  <li>Daily app-open records are deleted after 120 days; only totals that do not identify devices remain.</li>
+  <li>The other data is kept while needed for the purposes above or until you ask us to delete it. Section 7 explains how to ask.</li>
+  <li>Data stored only on your device is deleted when you clear the App's data or uninstall it.</li>
 </ul>
 
 <h2>5. Third-Party Services</h2>
-<p>The App may interact with the following third-party services:</p>
 <ul>
   <li><strong>TMDB (The Movie Database):</strong> used to fetch movie and series metadata (titles, posters, descriptions). See <a href="https://www.themoviedb.org/privacy-policy" target="_blank" rel="noopener noreferrer">TMDB Privacy Policy</a>.</li>
   <li><strong>Mercado Pago:</strong> used for PIX payment processing. See <a href="https://www.mercadopago.com.br/privacidade" target="_blank" rel="noopener noreferrer">Mercado Pago Privacy Policy</a>.</li>
-  <li><strong>User-provided IPTV servers:</strong> the App loads streams and metadata from URLs provided by the user. These servers are not operated by ODLE Streaming and we are not responsible for their privacy practices.</li>
+  <li><strong>Google Cloud / Firebase:</strong> hosts our servers and database. See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy</a>.</li>
+  <li><strong>Mailjet:</strong> delivers our emails. See <a href="https://www.mailjet.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Mailjet Privacy Policy</a>.</li>
+  <li><strong>Cloudflare:</strong> speed test file used by the Diagnostics tool. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a>.</li>
+  <li><strong>User-provided IPTV servers:</strong> the App loads streams, images and program guides from the servers in the playlists you add. These servers are not operated by us and we are not responsible for their privacy practices.</li>
 </ul>
 
 <h2>6. Children's Privacy</h2>
 <p>The App is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe a child has provided personal information to us, please contact us and we will delete it promptly.</p>
 
 <h2>7. Your Rights</h2>
-<p>You may request deletion of your device's license record from our servers at any time by contacting us at <a href="mailto:contato.odle@odle-x.com.br">contato.odle@odle-x.com.br</a>. Upon deletion, your license will be deactivated and all associated data removed from our servers.</p>
+<p>You may ask for access to, correction or deletion of your data at any time. See <a href="https://odle.odle-x.com.br/excluir-dados#en">how to request data deletion</a>, which lists the steps, the data that is deleted and the data that must be kept, or write to <a href="mailto:contato.odle@odle-x.com.br">contato.odle@odle-x.com.br</a>.</p>
+<p>Deleting the device record deactivates its license.</p>
 
 <h2>8. Changes to This Policy</h2>
 <p>We may update this Privacy Policy from time to time to reflect new platforms or changes in our practices. We will notify users by updating the "Last updated" date at the top of this page. Continued use of the App after changes constitutes acceptance of the updated policy.</p>
